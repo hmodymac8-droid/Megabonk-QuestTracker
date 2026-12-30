@@ -44,6 +44,7 @@ internal class TrackedQuest
     public QuestStatus Status = QuestStatus.Idle;
     public string StatusText = "";
     public string TimerText = "";
+    public string Badge = "";         // big count in the title row with its own bar (charge shrines "7/15"), or ""
     public float TimerFraction = -1f; // remaining share of the time limit, or -1 when no bar
     public float FlashUntil;
     public ECharacter? RequiredCharacter; // set when the quest says "as Calcium", "with Ogre", ...
@@ -201,10 +202,12 @@ internal static class Tracker
             q.SucceededThisRun = false;
             q.RunStartValue = -1;
         }
+        ShrineQuests.OnRunStarted();
     }
 
     public static void OnStageStarted()
     {
+        ShrineQuests.OnStageStarted(StageIndex);
         StageIndex++;
         _stageStart = Time.time;
         _bossStart = -1f;
@@ -232,6 +235,11 @@ internal static class Tracker
         catch (Exception e) { InRun = false; LogOnce("Could not read run state", e); }
 
         if (Pinned.Any(p => p.Ach == null)) LoadAll();
+        if (InRun)
+        {
+            try { ShrineQuests.Tick(Pinned); }
+            catch (Exception e) { LogOnce("Could not read charge shrines", e); }
+        }
 
         foreach (var q in Pinned)
         {
@@ -319,6 +327,7 @@ internal static class Tracker
         if (InRun && q.RunStartValue < 0) q.RunStartValue = q.Current;
 
         q.TimerText = "";
+        q.Badge = "";
         q.TimerFraction = -1f;
 
         if (SafeIsCompleted(q.Ach))
@@ -392,6 +401,8 @@ internal static class Tracker
             q.StatusText = L.T("FAILED: you took damage this run", "فشلت: تلقيت ضررا في هذه الجولة");
             return;
         }
+
+        if (ShrineQuests.Applies(q.Id)) { ShrineQuests.Update(q); return; }
 
         switch (q.Anchor)
         {

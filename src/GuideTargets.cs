@@ -53,8 +53,8 @@ internal static class GuideTargets
         ["a_roberto"] = new GuideRule(EMap.Graveyard, TargetKind.SpookySteve, TargetKind.Coffin, TargetKind.Crypt).How("On the Graveyard, Spooky Steve comes out of the crypt: enter the crypt (guides say open the 4 coffins for crypt keys first, or fail the crypt escape), then kill him.", "في المقبرة، يخرج ستيف المخيف من السرداب: ادخل السرداب (تقول الأدلة افتح التوابيت الأربعة أولا لتحصل على مفاتيح السرداب، أو افشل في الهروب من السرداب)، ثم اقتله."),
         ["a_pumpkin"] = new GuideRule(EMap.Graveyard, TargetKind.Pumpkin).How("As Roberto on the Graveyard, break every pumpkin on the map.", "بشخصية روبرتو في المقبرة، اكسر كل يقطينة على الخريطة."),
 
-        ["a_suckyMagnet"] = new(EMap.None, TargetKind.ChargeShrine),
-        ["a_chaosTome"] = new(EMap.None, TargetKind.ChargeShrine),
+        ["a_suckyMagnet"] = new GuideRule(EMap.None, TargetKind.ChargeShrine).How("Charge them all before you leave the stage.", "اشحنها كلها قبل مغادرة المرحلة."),
+        ["a_chaosTome"] = new GuideRule(EMap.None, TargetKind.ChargeShrine).How("Stay inside the circle until it fills. One step out ruins the run.", "ابق داخل الدائرة حتى تمتلئ. خطوة واحدة للخارج تُفسد الجولة."),
         ["a_tornado"] = new GuideRule(EMap.Desert, TargetKind.ChargeShrine).How("On the Desert, wait for a sandstorm, then charge a charge shrine while it lasts.", "في الصحراء، انتظر العاصفة الرملية ثم اشحن مزار شحن أثناءها."),
         ["a_attractionTome"] = new(EMap.None, TargetKind.MagnetShrine),
         ["a_speedBoi"] = new GuideRule(EMap.None, TargetKind.CursedShrine, TargetKind.Boss).How("Use at least 2 boss curse shrines, then finish the stage.", "استخدم مزاري لعنة الزعيم على الأقل، ثم أكمل المرحلة."),

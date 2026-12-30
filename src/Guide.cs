@@ -321,7 +321,7 @@ internal static class Guide
                 var chest = Closest<InteractableChest>(from, c => c.isInCrypt && !c.opening, L.T("Crypt chest", "صندوق السرداب"));
                 return Nearer(from, pot, chest);
             }
-            case TargetKind.ChargeShrine: return Closest<ChargeShrine>(from, s => !s.completed && !s.rewardGiven, L.T("Charge shrine", "مزار الشحن"));
+            case TargetKind.ChargeShrine: return Closest<ChargeShrine>(from, s => !s.completed && !s.rewardGiven, L.T("Charge shrine", "مزار الشحن"), alwaysFound: true);
             case TargetKind.MagnetShrine: return Closest<InteractableShrineMagnet>(from, s => !s.done, L.T("Magnet shrine", "مزار الشفط"));
             case TargetKind.CursedShrine: return Closest<InteractableShrineCursed>(from, s => !s.done, L.T("Boss curse shrine", "مزار لعنة الزعيم"));
             case TargetKind.Microwave: return Closest<InteractableMicrowave>(from, m => m.usesLeft > 0, L.T("Microwave", "الميكروويف"));
@@ -411,7 +411,7 @@ internal static class Guide
         return n is EEnemy.MinibossPig or EEnemy.MinibossGolem or EEnemy.MinibossGolemSand or EEnemy.MinibossScorpion;
     }
 
-    private static (Transform, string, float) Closest<T>(Vector3 from, Func<T, bool> wanted, string label) where T : Component
+    private static (Transform, string, float) Closest<T>(Vector3 from, Func<T, bool> wanted, string label, bool alwaysFound = false) where T : Component
     {
         Transform best = null;
         float bestD = float.MaxValue;
@@ -421,7 +421,7 @@ internal static class Guide
             if (c == null) continue;
             try { if (!wanted(c)) continue; } catch { continue; }
             if (!InReach(c.transform.position)) continue;
-            if (!IsDiscovered(c.transform)) continue;
+            if (!alwaysFound && !IsDiscovered(c.transform)) continue;
             float d = (c.transform.position - from).sqrMagnitude;
             if (d < bestD) { bestD = d; best = c.transform; }
         }

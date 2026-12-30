@@ -28,6 +28,7 @@ internal static class Hud
     private static readonly Color Red = new(1f, 0.33f, 0.3f);
     private static readonly Color Grey = new(0.72f, 0.72f, 0.78f);
     private static readonly Color Blue = new(0.45f, 0.78f, 1f);
+    private static readonly Color Soft = new(0.86f, 0.86f, 0.9f); // quest text: readable, but quieter than the live status
 
     private static string _toast;
     private static float _toastUntil;
@@ -353,7 +354,7 @@ internal static class Hud
         return h;
     }
 
-    private static bool ShowsBar(TrackedQuest q) => q.HasCount || q.TimerFraction >= 0f;
+    private static bool ShowsBar(TrackedQuest q) => q.HasCount || q.TimerFraction >= 0f || q.Badge.Length > 0;
 
     private static void DrawCard(TrackedQuest q, Rect r)
     {
@@ -365,7 +366,7 @@ internal static class Hud
 
         var color = StatusColor(q);
         float y = r.y;
-        string timer = q.TimerText;
+        string timer = string.IsNullOrEmpty(q.TimerText) ? q.Badge : q.TimerText;
         float timerW = string.IsNullOrEmpty(timer) ? 0f : 70f;
         float rightGap = LayoutMode && q != Sample ? RemoveSize + 6f : 0f; // room for the untrack button
 
@@ -376,7 +377,7 @@ internal static class Hud
         y += TitleRow;
 
         float dh = TextHeight(q.Description, _desc, r.width);
-        Label(new Rect(r.x, y, r.width, dh), q.Description, _desc, Color.white);
+        Label(new Rect(r.x, y, r.width, dh), q.Description, _desc, Soft);
         y += dh;
 
         string how = HowTo(q);
@@ -400,7 +401,7 @@ internal static class Hud
         {
             QuestStatus.Complete or QuestStatus.Success => L.T("DONE  ", "تم  "),
             QuestStatus.Failed => "",
-            _ => q.HasCount && q.TimerFraction < 0f ? $"{q.Current:N0} / {q.Target:N0}   " : "",
+            _ => q.HasCount && q.TimerFraction < 0f && q.Badge.Length == 0 ? $"{q.Current:N0} / {q.Target:N0}   " : "",
         };
         Label(new Rect(r.x, y, r.width, StatusRow), prefix + q.StatusText, _status, color);
     }
